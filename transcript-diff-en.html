@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!-- MiaoBuilds · Tool No.003 Transcript Diff v1.1 · English edition of KaiWuSuo zhuzi-duibi v1.1 (origin fingerprint KWSZB-6E2A) · miaobuilds.com -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcript Diff · Tool No.003: Two Quarters of Wording, Compared</title>
+<style>
+:root{--navy:#0f3d3e;--gold:#c9a227;--ink:#1c2333;--mut:#5b6478;--line:#d9dce6;--bg:#f6f6f4;--card:#fff;--red:#c0392b;--redbg:#fdecea;--grn:#1e7d46;--grnbg:#e8f5ee;--gry:#8a8f9c;--grybg:#eef0f4;--del:#c0392b;--ins:#1e7d46}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:#fff;padding:26px 18px 20px;text-align:center}
+header .no{color:var(--gold);font-size:13px;letter-spacing:.35em}
+header h1{margin:6px 0 4px;font-size:27px;letter-spacing:.12em}
+header p{margin:0;color:#c8cede;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:18px 14px 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+label.fl{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;line-height:1.6;resize:vertical;font-family:inherit}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer;background:var(--navy);color:#fff}
+button.gold{background:var(--gold);color:var(--navy);font-weight:700}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+button.sm{padding:4px 10px;font-size:12px}
+.chk{font-size:14px;color:var(--ink)}
+.note{font-size:13px;color:var(--mut)}
+.banner{border-radius:10px;padding:13px 16px;font-size:15px;margin-bottom:14px;display:none}
+.banner.show{display:block}
+.banner.grey{background:var(--grybg);color:#444a58;border:1px solid var(--line)}
+.banner.navy{background:var(--navy);color:#fff}
+.banner .big{font-size:17px;font-weight:700}
+h2.sec{font-size:17px;margin:20px 0 8px;color:var(--navy)}
+h2.sec .cnt{color:var(--mut);font-size:13px;font-weight:400}
+.pair{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.pair .who{font-size:12px;color:var(--mut);margin-bottom:4px}
+.pair .old,.pair .new{font-size:14px;padding:2px 0}
+.pair .tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.tag.num{background:#fdf3d7;color:#7a5b00;border:1px solid var(--gold)}
+.tag.gone{background:var(--redbg);color:var(--red)}
+.tag.new{background:var(--grnbg);color:var(--grn)}
+del{background:#fbd9d3;text-decoration:none;border-radius:3px;padding:0 1px}
+ins{background:#cdeeda;text-decoration:none;border-radius:3px;padding:0 1px}
+.sent{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:7px;background:#fff;font-size:14px}
+.sent .who{font-size:12px;color:var(--mut)}
+.qrow{display:flex;gap:8px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:7px 0;font-size:14px}
+.qrow:last-child{border-bottom:0}
+.qrow .tx{flex:1}
+.hidden{display:none}
+footer{max-width:860px;margin:0 auto;padding:0 14px 26px;color:var(--mut);font-size:12.5px;text-align:center}
+nav.bot{max-width:860px;margin:0 auto;padding:0 14px 8px;display:flex;justify-content:space-between;font-size:13.5px}
+nav.bot a{color:var(--navy);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<div class="no">MIAOBUILDS · No.003</div>
+<h1>Transcript Diff</h1>
+<p>Paste two quarters of earnings-call transcripts. Every change in management's wording, marked sentence by sentence</p>
+</header>
+<main>
+<div class="card">
+<label class="fl">Title (company name, optional)</label>
+<input type="text" id="title" placeholder="e.g. NorthPeak 2026 Q2 vs Q3 call">
+<div style="height:10px"></div>
+<div class="grid2">
+<div><label class="fl">Left · Last quarter's transcript</label><textarea id="ta" placeholder="Paste last quarter's earnings-call transcript (English preferred)"></textarea></div>
+<div><label class="fl">Right · This quarter's transcript (left side only = single mode: sentence list)</label><textarea id="tb" placeholder="Paste this quarter's earnings-call transcript"></textarea></div>
+</div>
+<div style="height:12px"></div>
+<div class="row">
+<button class="gold" id="go">Compare</button>
+<button class="ghost" id="demo">Load demo</button>
+<button class="ghost" id="clear">Clear</button>
+<label class="chk"><input type="checkbox" id="incboiler"> Include boilerplate (operator script, safe-harbor statement, etc. Stripped by default)</label>
+</div>
+<p class="note">Runs locally. No network, no upload. Deterministic alignment, not AI: the same input always gives the same output. Speaker detection is heuristic; a format it cannot read falls back to paragraph mode and says so. Free full transcripts: Motley Fool and Seeking Alpha carry many calls in full. Copy and paste them in.</p>
+</div>
+<div class="banner" id="banner"></div>
+<div id="out"></div>
+<div class="card hidden" id="sumcard">
+<div class="row" style="justify-content:space-between"><strong>Comparison summary</strong><button class="sm" id="copysum">Copy summary</button></div>
+<pre id="sumtext" style="white-space:pre-wrap;font-size:13.5px;margin:8px 0 0"></pre>
+</div>
+</main>
+<footer>MiaoBuilds · Building small tools with AI, in public<br>Transcript Diff v1.1 · English edition · A single local file · No network · No upload</footer>
+<script id="kws-core">
+var KWS_ORIGIN="KWSZB-6E2A";
+var STOP=new Set(("the,a,an,and,or,but,of,to,in,on,for,with,as,at,by,from,our,your,their,his,her,its,it,is,are,was,were,be,been,will,would,can,could,should,has,have,had,do,does,did,this,that,these,those,we,you,they,he,she,i,not,no,yes,if,then,than,so,up,down,over,under,about,into,per,also,now,just,more,most,other,any,all,each,about,quarter,quarters").split(","));
+var BOILER=[/please stand by/i,/being recorded/i,/safe harbor/i,/forward-looking/i,/ladies and gentlemen/i,/welcome to/i,/please go ahead/i,/your line is/i,/thank you, operator/i,/that concludes/i,/question comes from/i,/hosted by/i,/will be available/i,/replay of/i,/turn the call over/i,/listen-only/i,/免责声明/,/前瞻性陈述/,/请稍候/];
+var QA_MARK=[/question-and-answer/i,/question and answer/i,/begin the question/i,/open (the line|it up) for questions/i,/first question/i,/问答环节/,/提问环节/];
+function isBoiler(s){return BOILER.some(function(r){return r.test(s)});}
+var ABBR=["U.S.","U.K.","e.g.","i.e.","Mr.","Mrs.","Ms.","Dr.","St.","Inc.","Corp.","Ltd.","vs.","No."];
+function splitSentences(text){
+  var raw=String(text||"");
+  ABBR.forEach(function(a){ var rx=new RegExp(a.replace(/\./g,"\\."),"gi"); raw=raw.replace(rx,function(m){return m.replace(/\./g,"\uE000");}); });
+  var t=raw.replace(/\s+/g," ").trim(); if(!t) return [];
+  var out=[],cur="";
+  for(var i=0;i<t.length;i++){
+    var ch=t[i]; cur+=ch;
+    if(".!?。！？".indexOf(ch)>=0){
+      var prev=t[i-1]||"", next=t[i+1]||"";
+      if(ch==="."&&/\d/.test(prev)&&/\d/.test(next)) continue;
+      if(ch==="."&&/[A-Z]/.test(prev)&&(i<2||t[i-2]===" "||t[i-2]===".")) continue;
+      var j=i+1; while(j<t.length&&t[j]===" ") j++;
+      if(j>=t.length||/[A-Z"“'（(]/.test(t[j])||"。！？".indexOf(ch)>=0){ out.push(cur.trim()); cur=""; i=j-1; }
+    }
+  }
+  if(cur.trim()) out.push(cur.trim());
+  return out.filter(function(s){return s.length>0;}).map(function(s){return s.replace(/\uE000/g,".");});
+}
+var NAMEWORD="[A-Z][A-Za-z.'’-]+";
+var INLINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})\\s*(?:--|:|：)\\s+(\\S[\\s\\S]*)$");
+var NAMELINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})(?:\\s*(?:--|,|—|–|-)\\s*[^.!?。！？]{0,60})?$");
+var TITLELINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})\\s*(?:--|—|–)\\s*([^.!?。！？]{1,60})$");
+function parseTurns(text){
+  var lines=String(text||"").split(/\r?\n/),turns=[],cur=null;
+  function push(){ if(cur&&cur.text.trim()) turns.push(cur); cur=null; }
+  for(var li=0;li<lines.length;li++){
+    var line=lines[li].trim(); if(!line) continue;
+    var mt=line.match(TITLELINE_RE);
+    if(mt&&mt[2].trim().split(/\s+/).length<=8){ push(); cur={speaker:mt[1],text:""}; continue; }
+    var m=line.match(INLINE_RE);
+    if(m&&m[1].split(/\s+/).length<=4){ push(); cur={speaker:m[1],text:m[2]}; continue; }
+    var mb=line.match(/^([A-Z][A-Za-z.'’-]+(?:\s+[A-Z][A-Za-z.'’-]+){0,3})[:：]\s*$/);
+    if(mb){ push(); cur={speaker:mb[1],text:""}; continue; }
+    var mz=line.match(/^([一-龥]{2,6})[:：]\s*([\s\S]*)$/);
+    if(mz){ push(); cur={speaker:mz[1],text:mz[2]||""}; continue; }
+    if(line.length<=70&&!/[.!?。！？]$/.test(line)){
+      var m2=line.match(NAMELINE_RE);
+      if(m2&&(m2[1].split(/\s+/).length<=4)){ push(); cur={speaker:m2[1],text:""}; continue; }
+    }
+    if(!cur) cur={speaker:"",text:""};
+    cur.text+=(cur.text?" ":"")+line;
+  }
+  push();
+  var qa=false;
+  turns.forEach(function(tn){
+    if(!qa&&QA_MARK.some(function(r){return r.test(tn.text)})) qa=true;
+    tn.section=qa?"qa":"prepared";
+  });
+  if(!qa) turns.forEach(function(tn){tn.section="unknown";});
+  return turns;
+}
+var NUM_NOISE=[/\bH100\b/gi,/\bH200\b/gi,/\bB100\b/gi,/\bB200\b/gi,/\bGB200\b/gi,/\bA100\b/gi,/\bL40S\b/gi,/\bRTX\s?\d+\b/gi,/\bCUDA\s?\d+\b/gi,/\b24\/7\b/g,/\bFY\s?\d{2,4}\b/gi,/\bQ[1-4]\b/g,/\b(201\d|202\d|203\d)\b/g,/\b10-[KQ]\b/gi,/\b8-K\b/gi,/\b20-F\b/gi,/\bS-1\b/gi];
+function hasNum(s){ var t=String(s); NUM_NOISE.forEach(function(r){t=t.replace(r," ");}); return /\d/.test(t); }
+function toks(s){ return String(s).toLowerCase().replace(/,/g,"").match(/[a-z]+|\d+(?:\.\d+)?%?|[一-龥]/g)||[]; }
+function sim(a,b){
+  var A=new Set(a),B=new Set(b),inter=0;
+  A.forEach(function(x){if(B.has(x))inter++;});
+  var uni=A.size+B.size-inter; return uni?inter/uni:0;
+}
+function normText(s){return String(s).toLowerCase().replace(/\s+/g," ").replace(/[.!?。！？]+$/,"").trim();}
+function buildNormalizer(turnsA,turnsB){
+  var lastMap={},amb={};
+  [turnsA,turnsB].forEach(function(ts){ (ts||[]).forEach(function(tn){ var sp=tn.speaker||""; var parts=sp.split(/\s+/); if(parts.length>=2){ var last=parts[parts.length-1].toLowerCase(); if(lastMap[last]&&lastMap[last]!==sp) amb[last]=1; else lastMap[last]=sp; } }); });
+  return function(sp){ if(!sp||sp.split(/\s+/).length>=2) return sp; var f=lastMap[sp.toLowerCase()]; return (f&&!amb[sp.toLowerCase()])?f:sp; };
+}
+function sentList(turns,incBoiler){
+  var out=[],boiler=[];
+  turns.forEach(function(tn){
+    splitSentences(tn.text).forEach(function(s){
+      var b=isBoiler(s);
+      if(b&&!incBoiler){ boiler.push({text:s,speaker:tn.speaker}); return; }
+      out.push({text:s,speaker:tn.speaker,section:tn.section,boiler:b,num:hasNum(s),tk:toks(s)});
+    });
+  });
+  return {list:out,boiler:boiler};
+}
+function align(A,B){
+  var cand=[];
+  for(var i=0;i<A.length;i++) for(var j=0;j<B.length;j++){
+    var sa=(A[i].speaker||"").toLowerCase(),sb=(B[j].speaker||"").toLowerCase();
+    if(sa&&sb&&sa!==sb) continue;
+    var sm=sim(A[i].tk,B[j].tk);
+    if(sm>=0.45) cand.push({i:i,j:j,sm:sm});
+  }
+  cand.sort(function(x,y){return y.sm-x.sm;});
+  var usedA={},usedB={},pairs=[];
+  cand.forEach(function(c){ if(usedA[c.i]||usedB[c.j])return; usedA[c.i]=1;usedB[c.j]=1; pairs.push(c); });
+  var cand2=[];
+  for(var i2=0;i2<A.length;i2++) for(var j2=0;j2<B.length;j2++){
+    if(usedA[i2]||usedB[j2]) continue;
+    var sa2=(A[i2].speaker||"").toLowerCase(),sb2=(B[j2].speaker||"").toLowerCase();
+    if(!sa2||!sb2||sa2===sb2) continue;
+    var sm2=sim(A[i2].tk,B[j2].tk);
+    if(sm2>=0.72) cand2.push({i:i2,j:j2,sm:sm2});
+  }
+  cand2.sort(function(x,y){return y.sm-x.sm;});
+  cand2.forEach(function(c){ if(usedA[c.i]||usedB[c.j])return; usedA[c.i]=1;usedB[c.j]=1; pairs.push(c); });
+  var changed=[],same=0,gone=[],added=[],numChanges=[];
+  pairs.forEach(function(c){
+    var a=A[c.i],b=B[c.j];
+    if(normText(a.text)===normText(b.text)){ same++; return; }
+    var item={a:a,b:b,sm:c.sm}; changed.push(item);
+    if(a.num||b.num) numChanges.push({kind:"changed",a:a,b:b});
+  });
+  A.forEach(function(a,i){ if(!usedA[i]){ gone.push(a); if(a.num) numChanges.push({kind:"gone",a:a}); } });
+  B.forEach(function(b,j){ if(!usedB[j]){ added.push(b); if(b.num) numChanges.push({kind:"added",b:b}); } });
+  return {changed:changed,gone:gone,added:added,numChanges:numChanges,same:same};
+}
+function wordDiff(a,b){
+  var cjk=/[一-龥]/.test(a)||/[一-龥]/.test(b);
+  var A,B;
+  if(cjk){ A=String(a).match(/[a-zA-Z]+|\d+(?:\.\d+)?%?|[一-龥]|[^\s]/g)||[]; B=String(b).match(/[a-zA-Z]+|\d+(?:\.\d+)?%?|[一-龥]|[^\s]/g)||[]; }
+  else { A=String(a).split(/\s+/); B=String(b).split(/\s+/); }
+  var an=A.map(function(x){return x.toLowerCase().replace(/[^a-z0-9.%$]/g,"");});
+  var bn=B.map(function(x){return x.toLowerCase().replace(/[^a-z0-9.%$]/g,"");});
+  var n=A.length,m=B.length,dp=[];
+  for(var i=0;i<=n;i++){ dp.push(new Array(m+1).fill(0)); }
+  for(var i2=n-1;i2>=0;i2--) for(var j=0;j<m;j++){ dp[i2][j]=an[i2]===bn[j]?dp[i2+1][j+1]+1:Math.max(dp[i2+1][j],dp[i2][j+1]); }
+  var oA=[],oB=[],x=0,y=0;
+  while(x<n&&y<m){ if(an[x]===bn[y]){ oA.push(A[x]); oB.push(B[y]); x++; y++; } else if(dp[x+1][y]>=dp[x][y+1]){ oA.push("<del>"+A[x]+"</del>"); x++; } else { oB.push("<ins>"+B[y]+"</ins>"); y++; } }
+  while(x<n){ oA.push("<del>"+A[x]+"</del>"); x++; }
+  while(y<m){ oB.push("<ins>"+B[y]+"</ins>"); y++; }
+  function joinSmart(parts){
+    if(!cjk) return parts.join(" ");
+    var out="";
+    parts.forEach(function(p,i){
+      if(i>0){ var prev=parts[i-1].replace(/<[^>]+>/g,""),cur=p.replace(/<[^>]+>/g,"");
+        if(/[a-z0-9]$/i.test(prev)&&/^[a-z0-9]/i.test(cur)) out+=" "; }
+      out+=p;
+    });
+    return out;
+  }
+  return {oldHtml:joinSmart(oA),newHtml:joinSmart(oB)};
+}
+var CJKSTOP=new Set(["的了","了是","是在","我们","一个","进行","相关","目前","公司","季度","以及","通过","主要","方面","情况","同比","增长"]);
+function freqToks(s){
+  var out=[],t=String(s).toLowerCase();
+  (t.match(/[a-z]{3,}/g)||[]).forEach(function(w){ if(!STOP.has(w)) out.push(w); });
+  (t.match(/[一-龥]+/g)||[]).forEach(function(r){ for(var i=0;i+1<r.length;i++){ var bg=r.slice(i,i+2); if(!CJKSTOP.has(bg)) out.push(bg); } });
+  return out;
+}
+function freqDelta(A,B){
+  function count(list){ var c={}; list.forEach(function(s){ freqToks(s.text).forEach(function(w){ c[w]=(c[w]||0)+1; }); }); return c; }
+  var ca=count(A),cb=count(B),up=[],down=[];
+  var keys={}; Object.keys(ca).forEach(function(k){keys[k]=1;}); Object.keys(cb).forEach(function(k){keys[k]=1;});
+  Object.keys(keys).forEach(function(k){ var d=(cb[k]||0)-(ca[k]||0); if(d>0&&(cb[k]||0)>=2) up.push({w:k,a:ca[k]||0,b:cb[k]||0,d:d}); if(d<0&&(ca[k]||0)>=2) down.push({w:k,a:ca[k]||0,b:cb[k]||0,d:d}); });
+  up.sort(function(x,y){return y.d-x.d;}); down.sort(function(x,y){return x.d-y.d;});
+  return {up:up.slice(0,10),down:down.slice(0,10)};
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function compare(ta,tb,incBoiler){
+  var turnsA=parseTurns(ta),turnsB=parseTurns(tb);
+  var nz=buildNormalizer(turnsA,turnsB);
+  turnsA.forEach(function(tn){ tn.speaker=nz(tn.speaker); });
+  turnsB.forEach(function(tn){ tn.speaker=nz(tn.speaker); });
+  var SA=sentList(turnsA,incBoiler),SB=sentList(turnsB,incBoiler);
+  var A=SA.list,B=SB.list,boilerAll=SA.boiler.concat(SB.boiler);
+  if(!A.length&&!B.length) return {status:"empty",boiler:boilerAll};
+  if(!B.length) return {status:"single",A:A,turnsA:turnsA,boiler:boilerAll};
+  var al=align(A,B);
+  return {status:"done",A:A,B:B,turnsA:turnsA,turnsB:turnsB,changed:al.changed,gone:al.gone,added:al.added,numChanges:al.numChanges,same:al.same,freq:freqDelta(A,B),boiler:boilerAll};
+}
+var DEMO_A=[
+"Operator",
+"Good morning, and welcome to the NorthPeak Semiconductor second-quarter earnings conference call. Please stand by, we are about to begin. I would like to remind everyone that this call is being recorded.",
+"",
+"Daniel Chen -- Chief Executive Officer",
+"Revenue for the second quarter was $7.9 billion, up 41% year over year. Advanced packaging is now our largest growth driver.",
+"For the third quarter, we expect revenue of $8.0 billion to $8.4 billion.",
+"Gross margin was 58.2%, and we expect it to expand as advanced packaging capacity comes online.",
+"China revenue grew 22% this quarter, helped by local cloud demand.",
+"We have secured our substrate supply through the end of next year.",
+"",
+"Laura Kim -- Chief Financial Officer",
+"Operating expenses were $1.1 billion, in line with our plan.",
+"We are returning $900 million to shareholders through buybacks this quarter.",
+"",
+"Operator",
+"We will now begin the question-and-answer session. Our first question comes from Mark Lee with Harbor Securities. Please go ahead.",
+"",
+"Mark Lee -- Harbor Securities",
+"How should we think about gross margin into next year?",
+"",
+"Daniel Chen -- Chief Executive Officer",
+"Mix will keep shifting toward advanced packaging, and that supports margin over time."
+].join("\n");
+var DEMO_B=[
+"Operator",
+"Good morning, and welcome to the NorthPeak Semiconductor third-quarter earnings conference call. Please stand by, we are about to begin. I would like to remind everyone that this call is being recorded.",
+"",
+"Daniel Chen -- Chief Executive Officer",
+"Revenue for the third quarter was $8.6 billion, up 38% year over year. Advanced packaging is now our largest growth driver.",
+"For the fourth quarter, we expect revenue of $8.8 billion to $9.2 billion.",
+"Gross margin was 59.1%, and we are working to expand it as advanced packaging capacity comes online.",
+"We have secured our substrate supply through the end of next year.",
+"On power, we have signed agreements covering 400 megawatts for our new packaging campus, with supply secured through 2027.",
+"",
+"Laura Kim -- Chief Financial Officer",
+"Operating expenses were $1.2 billion, in line with our plan.",
+"We are returning $900 million to shareholders through buybacks this quarter.",
+"",
+"Operator",
+"We will now begin the question-and-answer session. Our first question comes from Sarah Wu with Meridian Capital. Please go ahead.",
+"",
+"Sarah Wu -- Meridian Capital",
+"What is the gating item for the new campus?",
+"",
+"Daniel Chen -- Chief Executive Officer",
+"Power availability was the gating item, and we have covered it through 2027."
+].join("\n");
+</script>
+<script>
+var $=function(id){return document.getElementById(id);};
+function secName(s){return s==="qa"?"Q&A":(s==="prepared"?"Prepared":"Unsectioned");}
+function boilerHtml(list){
+  var h='<details class="card"><summary style="cursor:pointer">Boilerplate stripped ('+list.length+' sentences): click to check</summary>';
+  list.forEach(function(b){ h+='<div class="qrow"><div class="tx"><span class="who">'+esc(b.speaker||"Unattributed")+'</span> '+esc(b.text)+'</div></div>'; });
+  return h+'</details>';
+}
+function whoLine(s){return (s.speaker||"Unattributed")+" · "+secName(s.section);}
+function pairWho(it){ var sa=it.a.speaker||"",sb=it.b.speaker||""; if(sa&&sb&&sa!==sb) return sa+" → "+sb+" · "+secName(it.a.section); return whoLine(it.a); }
+function pairHtml(it,num){
+  var d=wordDiff(it.a.text,it.b.text);
+  return '<div class="pair"><div class="who">'+(num?'<span class="tag num">Number line</span>':"")+esc(pairWho(it))+'</div><div class="old">'+d.oldHtml+'</div><div class="new">'+d.newHtml+'</div></div>';
+}
+function sentHtml(s,kind){
+  var tag=kind==="gone"?'<span class="tag gone">Gone</span>':'<span class="tag new">New</span>';
+  if(s.num) tag+='<span class="tag num">Number line</span>';
+  return '<div class="sent"><span class="who">'+esc(whoLine(s))+'</span><br>'+tag+esc(s.text)+'</div>';
+}
+function run(){
+  var r=compare($("ta").value,$("tb").value,$("incboiler").checked);
+  var bn=$("banner"),out=$("out"); out.innerHTML=""; $("sumcard").classList.add("hidden");
+  if(r.status==="empty"){ bn.className="banner show grey"; bn.innerHTML='<span class="big">Grey light: nothing to compare.</span> Both boxes are empty, or everything in them was boilerplate and got stripped.'; return; }
+  if(r.status==="single"){
+    bn.className="banner show navy"; bn.innerHTML='<span class="big">Single mode:</span> '+r.A.length+' sentences (boilerplate stripped). Below is the sentence list with speaker and section tags. Picking the quotes is still a human job.';
+    var bySpk={}; r.A.forEach(function(s){ (bySpk[s.speaker||"Unattributed"]=bySpk[s.speaker||"Unattributed"]||[]).push(s); });
+    var h='<h2 class="sec">Sentence list</h2>';
+    Object.keys(bySpk).forEach(function(sp){
+      h+='<div class="card"><strong>'+esc(sp)+'</strong> ('+bySpk[sp].length+' sentences)';
+      bySpk[sp].forEach(function(s){ h+='<div class="qrow"><div class="tx"><span class="who">['+secName(s.section)+']</span> '+esc(s.text)+'</div><button class="sm ghost" data-q="'+esc(s.text).replace(/"/g,"&quot;")+'">Copy</button></div>'; });
+      h+='</div>';
+    });
+    if(r.boiler&&r.boiler.length) h+=boilerHtml(r.boiler);
+    out.innerHTML=h;
+    out.querySelectorAll("button[data-q]").forEach(function(b){ b.addEventListener("click",function(){ copyText(b.getAttribute("data-q")); b.textContent="Copied"; }); });
+    return;
+  }
+  bn.className="banner show navy";
+  bn.innerHTML='<span class="big">Done:</span> '+r.changed.length+' changed · '+r.gone.length+' gone · '+r.added.length+' new · '+r.numChanges.length+' number-line changes · '+r.same+' unchanged sentences (not shown).';
+  var h="";
+  if(r.numChanges.length){
+    h+='<h2 class="sec">Number lines that changed <span class="cnt">Look here first</span></h2>';
+    r.numChanges.forEach(function(nc){
+      if(nc.kind==="changed") h+=pairHtml(nc,true);
+      else if(nc.kind==="gone") h+=sentHtml(nc.a,"gone");
+      else h+=sentHtml(nc.b,"added");
+    });
+  }
+  if(r.changed.length){
+    h+='<h2 class="sec">Changed sentences <span class="cnt">Word-level marks</span></h2>';
+    r.changed.forEach(function(it){ h+=pairHtml(it,false); });
+  }
+  if(r.gone.length){ h+='<h2 class="sec">Gone <span class="cnt">In the left, not in the right</span></h2>'; r.gone.forEach(function(s){ h+=sentHtml(s,"gone"); }); }
+  if(r.added.length){ h+='<h2 class="sec">New <span class="cnt">In the right, not in the left</span></h2>'; r.added.forEach(function(s){ h+=sentHtml(s,"added"); }); }
+  if(r.freq.up.length||r.freq.down.length){
+    h+='<h2 class="sec">Word frequency shifts <span class="cnt">Counts only, not a reading of meaning</span></h2><div class="card">';
+    if(r.freq.up.length) h+='<div>More this quarter: '+r.freq.up.map(function(x){return x.w+" ("+x.a+"→"+x.b+")";}).join(", ")+'</div>';
+    if(r.freq.down.length) h+='<div>Less this quarter: '+r.freq.down.map(function(x){return x.w+" ("+x.a+"→"+x.b+")";}).join(", ")+'</div>';
+    h+='</div>';
+  }
+  if(r.boiler&&r.boiler.length) h+=boilerHtml(r.boiler);
+  out.innerHTML=h;
+  var lines=[];
+  var t=$("title").value.trim(); if(t) lines.push(t);
+  lines.push("Changed "+r.changed.length+" · Gone "+r.gone.length+" · New "+r.added.length+" · Number-line changes "+r.numChanges.length);
+  if(r.numChanges.length){ lines.push("Number-line changes:"); r.numChanges.forEach(function(nc){
+    if(nc.kind==="changed") lines.push("- Changed ("+pairWho(nc)+"): "+nc.a.text+" → "+nc.b.text);
+    else if(nc.kind==="gone") lines.push("- Gone: "+nc.a.text);
+    else lines.push("- New: "+nc.b.text);
+  }); }
+  $("sumtext").textContent=lines.join("\n");
+  $("sumcard").classList.remove("hidden");
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t); }
+  else{ var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); }
+}
+console.log("Transcript Diff v1.1 · MiaoBuilds · English edition of KWSZB-6E2A");
+$("go").addEventListener("click",run);
+$("demo").addEventListener("click",function(){ $("ta").value=DEMO_A; $("tb").value=DEMO_B; if(!$("title").value) $("title").value="NorthPeak (fictional demo) Q2 vs Q3 call"; run(); });
+$("clear").addEventListener("click",function(){ $("ta").value=""; $("tb").value=""; $("title").value=""; $("out").innerHTML=""; $("banner").className="banner"; $("sumcard").classList.add("hidden"); });
+$("copysum").addEventListener("click",function(){ copyText($("sumtext").textContent); $("copysum").textContent="Copied"; setTimeout(function(){$("copysum").textContent="Copy summary";},1200); });
+</script>
+</body>
+</html>
