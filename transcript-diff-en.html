@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MiaoBuilds · Tool No.003 Transcript Diff v1.3.2 · English edition of KaiWuSuo zhuzi-duibi v1.1 (origin fingerprint KWSZB-6E2A) · miaobuilds.com -->
+<!-- MiaoBuilds · Tool No.003 Transcript Diff v1.3.3 · English edition of KaiWuSuo zhuzi-duibi v1.1 (origin fingerprint KWSZB-6E2A) · miaobuilds.com -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -126,13 +126,13 @@ nav.bot a{color:var(--navy);text-decoration:none}
 <pre id="sumtext" style="white-space:pre-wrap;font-size:13.5px;margin:8px 0 0"></pre>
 </div>
 </main>
-<footer>MiaoBuilds · Building small tools with AI, in public<br>Transcript Diff v1.3.2 · A single local file · No network · No upload<br>
-    <a href="https://github.com/MiaoBuilds/transcript-diff/releases/download/v1.3.2/transcript-diff-en.html" style="color:#0f3d3e;">Download this file</a> · <a href="https://github.com/MiaoBuilds/transcript-diff" style="color:#0f3d3e;">View on GitHub</a></footer>
+<footer>MiaoBuilds · Building small tools with AI, in public<br>Transcript Diff v1.3.3 · A single local file · No network · No upload<br>
+    <a href="https://github.com/MiaoBuilds/transcript-diff/releases/download/v1.3.3/transcript-diff-en.html" style="color:#0f3d3e;">Download this file</a> · <a href="https://github.com/MiaoBuilds/transcript-diff" style="color:#0f3d3e;">View on GitHub</a></footer>
 <script id="kws-core">
 var KWS_ORIGIN="KWSZB-6E2A";
 var STOP=new Set(("the,a,an,and,or,but,of,to,in,on,for,with,as,at,by,from,our,your,their,his,her,its,it,is,are,was,were,be,been,will,would,can,could,should,has,have,had,do,does,did,this,that,these,those,we,you,they,he,she,i,not,no,yes,if,then,than,so,up,down,over,under,about,into,per,also,now,just,more,most,other,any,all,each,about,quarter,quarters").split(","));
-var BOILER=[/please stand by/i,/being recorded/i,/safe harbor/i,/forward-looking/i,/ladies and gentlemen/i,/welcome to/i,/please go ahead/i,/your line is/i,/thank you, operator/i,/that concludes/i,/question comes from/i,/hosted by/i,/will be available/i,/replay of/i,/turn the call over/i,/listen-only/i,/免责声明/,/前瞻性陈述/,/请稍候/];
-var QA_MARK=[/question-and-answer/i,/question and answer/i,/begin the question/i,/open (the line|it up) for questions/i,/first question/i,/问答环节/,/提问环节/];
+var BOILER=[/please stand by/i,/being recorded/i,/safe harbor/i,/forward-looking/i,/ladies and gentlemen/i,/welcome to/i,/please go ahead/i,/your line is/i,/thank you, operator/i,/that concludes/i,/question comes from/i,/hosted by/i,/will be available/i,/replay of/i,/turn the call over/i,/listen-only/i,/\u514d\u8d23\u58f0\u660e/,/\u524d\u77bb\u6027\u9648\u8ff0/,/\u8bf7\u7a0d\u5019/];
+var QA_MARK=[/question-and-answer/i,/question and answer/i,/begin the question/i,/open (the line|it up) for questions/i,/first question/i,/\u95ee\u7b54\u73af\u8282/,/\u63d0\u95ee\u73af\u8282/];
 function isBoiler(s){return BOILER.some(function(r){return r.test(s)});}
 var ABBR=["U.S.","U.K.","e.g.","i.e.","Mr.","Mrs.","Ms.","Dr.","St.","Inc.","Corp.","Ltd.","vs.","No."];
 function splitSentences(text){
@@ -142,21 +142,21 @@ function splitSentences(text){
   var out=[],cur="";
   for(var i=0;i<t.length;i++){
     var ch=t[i]; cur+=ch;
-    if(".!?。！？".indexOf(ch)>=0){
+    if(".!?\u3002\uff01\uff1f".indexOf(ch)>=0){
       var prev=t[i-1]||"", next=t[i+1]||"";
       if(ch==="."&&/\d/.test(prev)&&/\d/.test(next)) continue;
       if(ch==="."&&/[A-Z]/.test(prev)&&(i<2||t[i-2]===" "||t[i-2]===".")) continue;
       var j=i+1; while(j<t.length&&t[j]===" ") j++;
-      if(j>=t.length||/[A-Z"“'（(]/.test(t[j])||"。！？".indexOf(ch)>=0){ out.push(cur.trim()); cur=""; i=j-1; }
+      if(j>=t.length||/[A-Z"“'\uff08(]/.test(t[j])||"\u3002\uff01\uff1f".indexOf(ch)>=0){ out.push(cur.trim()); cur=""; i=j-1; }
     }
   }
   if(cur.trim()) out.push(cur.trim());
   return out.filter(function(s){return s.length>0;}).map(function(s){return s.replace(/\uE000/g,".");});
 }
 var NAMEWORD="[A-Z][A-Za-z.'’-]+";
-var INLINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})\\s*(?:--|:|：)\\s+(\\S[\\s\\S]*)$");
-var NAMELINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})(?:\\s*(?:--|,|—|–|-)\\s*[^.!?。！？]{0,60})?$");
-var TITLELINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})\\s*(?:--|—|–)\\s*([^.!?。！？]{1,60})$");
+var INLINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})\\s*(?:--|:|\uff1a)\\s+(\\S[\\s\\S]*)$");
+var NAMELINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})(?:\\s*(?:--|,|—|–|-)\\s*[^.!?\u3002\uff01\uff1f]{0,60})?$");
+var TITLELINE_RE=new RegExp("^("+NAMEWORD+"(?:\\s+"+NAMEWORD+"){0,3})\\s*(?:--|—|–)\\s*([^.!?\u3002\uff01\uff1f]{1,60})$");
 function parseTurns(text){
   var lines=String(text||"").split(/\r?\n/),turns=[],cur=null;
   function push(){ if(cur&&cur.text.trim()) turns.push(cur); cur=null; }
@@ -166,11 +166,11 @@ function parseTurns(text){
     if(mt&&mt[2].trim().split(/\s+/).length<=8){ push(); cur={speaker:mt[1],text:""}; continue; }
     var m=line.match(INLINE_RE);
     if(m&&m[1].split(/\s+/).length<=4){ push(); cur={speaker:m[1],text:m[2]}; continue; }
-    var mb=line.match(/^([A-Z][A-Za-z.'’-]+(?:\s+[A-Z][A-Za-z.'’-]+){0,3})[:：]\s*$/);
+    var mb=line.match(/^([A-Z][A-Za-z.'’-]+(?:\s+[A-Z][A-Za-z.'’-]+){0,3})[:\uff1a]\s*$/);
     if(mb){ push(); cur={speaker:mb[1],text:""}; continue; }
-    var mz=line.match(/^([一-龥]{2,6})[:：]\s*([\s\S]*)$/);
+    var mz=line.match(/^([\u4e00-\u9fa5]{2,6})[:\uff1a]\s*([\s\S]*)$/);
     if(mz){ push(); cur={speaker:mz[1],text:mz[2]||""}; continue; }
-    if(line.length<=70&&!/[.!?。！？]$/.test(line)){
+    if(line.length<=70&&!/[.!?\u3002\uff01\uff1f]$/.test(line)){
       var m2=line.match(NAMELINE_RE);
       if(m2&&(m2[1].split(/\s+/).length<=4)){ push(); cur={speaker:m2[1],text:""}; continue; }
     }
@@ -188,13 +188,13 @@ function parseTurns(text){
 }
 var NUM_NOISE=[/\bH100\b/gi,/\bH200\b/gi,/\bB100\b/gi,/\bB200\b/gi,/\bGB200\b/gi,/\bA100\b/gi,/\bL40S\b/gi,/\bRTX\s?\d+\b/gi,/\bCUDA\s?\d+\b/gi,/\b24\/7\b/g,/\bFY\s?\d{2,4}\b/gi,/\bQ[1-4]\b/g,/\b(201\d|202\d|203\d)\b/g,/\b10-[KQ]\b/gi,/\b8-K\b/gi,/\b20-F\b/gi,/\bS-1\b/gi];
 function hasNum(s){ var t=String(s); NUM_NOISE.forEach(function(r){t=t.replace(r," ");}); return /\d/.test(t); }
-function toks(s){ return String(s).toLowerCase().replace(/,/g,"").match(/[a-z]+|\d+(?:\.\d+)?%?|[一-龥]/g)||[]; }
+function toks(s){ return String(s).toLowerCase().replace(/,/g,"").match(/[a-z]+|\d+(?:\.\d+)?%?|[\u4e00-\u9fa5]/g)||[]; }
 function sim(a,b){
   var A=new Set(a),B=new Set(b),inter=0;
   A.forEach(function(x){if(B.has(x))inter++;});
   var uni=A.size+B.size-inter; return uni?inter/uni:0;
 }
-function normText(s){return String(s).toLowerCase().replace(/\s+/g," ").replace(/[.!?。！？]+$/,"").trim();}
+function normText(s){return String(s).toLowerCase().replace(/\s+/g," ").replace(/[.!?\u3002\uff01\uff1f]+$/,"").trim();}
 function buildNormalizer(turnsA,turnsB){
   var lastMap={},amb={};
   [turnsA,turnsB].forEach(function(ts){ (ts||[]).forEach(function(tn){ var sp=tn.speaker||""; var parts=sp.split(/\s+/); if(parts.length>=2){ var last=parts[parts.length-1].toLowerCase(); if(lastMap[last]&&lastMap[last]!==sp) amb[last]=1; else lastMap[last]=sp; } }); });
@@ -275,9 +275,9 @@ function align(A,B){
   return {changed:changed,gone:gone,added:added,numChanges:numChanges,same:same};
 }
 function wordDiff(a,b){
-  var cjk=/[一-龥]/.test(a)||/[一-龥]/.test(b);
+  var cjk=/[\u4e00-\u9fa5]/.test(a)||/[\u4e00-\u9fa5]/.test(b);
   var A,B;
-  if(cjk){ A=String(a).match(/[a-zA-Z]+|\d+(?:\.\d+)?%?|[一-龥]|[^\s]/g)||[]; B=String(b).match(/[a-zA-Z]+|\d+(?:\.\d+)?%?|[一-龥]|[^\s]/g)||[]; }
+  if(cjk){ A=String(a).match(/[a-zA-Z]+|\d+(?:\.\d+)?%?|[\u4e00-\u9fa5]|[^\s]/g)||[]; B=String(b).match(/[a-zA-Z]+|\d+(?:\.\d+)?%?|[\u4e00-\u9fa5]|[^\s]/g)||[]; }
   else { A=String(a).split(/\s+/); B=String(b).split(/\s+/); }
   var an=A.map(function(x){return x.toLowerCase().replace(/[^a-z0-9.%$\-()\u20ac\u00a3\u00a5]/g,"");});
   var bn=B.map(function(x){return x.toLowerCase().replace(/[^a-z0-9.%$\-()\u20ac\u00a3\u00a5]/g,"");});
@@ -300,11 +300,11 @@ function wordDiff(a,b){
   }
   return {oldHtml:joinSmart(oA),newHtml:joinSmart(oB)};
 }
-var CJKSTOP=new Set(["的了","了是","是在","我们","一个","进行","相关","目前","公司","季度","以及","通过","主要","方面","情况","同比","增长"]);
+var CJKSTOP=new Set(["\u7684\u4e86","\u4e86\u662f","\u662f\u5728","\u6211\u4eec","\u4e00\u4e2a","\u8fdb\u884c","\u76f8\u5173","\u76ee\u524d","\u516c\u53f8","\u5b63\u5ea6","\u4ee5\u53ca","\u901a\u8fc7","\u4e3b\u8981","\u65b9\u9762","\u60c5\u51b5","\u540c\u6bd4","\u589e\u957f"]);
 function freqToks(s){
   var out=[],t=String(s).toLowerCase();
   (t.match(/[a-z]{3,}/g)||[]).forEach(function(w){ if(!STOP.has(w)) out.push(w); });
-  (t.match(/[一-龥]+/g)||[]).forEach(function(r){ for(var i=0;i+1<r.length;i++){ var bg=r.slice(i,i+2); if(!CJKSTOP.has(bg)) out.push(bg); } });
+  (t.match(/[\u4e00-\u9fa5]+/g)||[]).forEach(function(r){ for(var i=0;i+1<r.length;i++){ var bg=r.slice(i,i+2); if(!CJKSTOP.has(bg)) out.push(bg); } });
   return out;
 }
 function freqDelta(A,B){
@@ -344,7 +344,7 @@ function buildMarkdownReport(result,meta){
   var L=[];
   L.push("# Transcript Diff report"+(title?" \u2014 "+title:""));
   L.push("");
-  L.push("- Tool: Transcript Diff v1.3.2 (MiaoBuilds No.003)");
+  L.push("- Tool: Transcript Diff v1.3.3 (MiaoBuilds No.003)");
   L.push("- Date: "+date);
   L.push("- Generated locally \u2014 nothing was uploaded.");
   L.push("");
@@ -489,7 +489,7 @@ function setExport(r){
   $("exportcard").classList.toggle("hidden",!lastResult);
   $("expstatus").textContent="";
   var t=$("title").value.trim();
-  $("printhead").innerHTML="<h1>Transcript Diff report"+(t?" \u2014 "+esc(t):"")+"</h1><p>Transcript Diff v1.3.2 (MiaoBuilds No.003) \u00b7 "+fmtDate(new Date())+" \u00b7 Generated locally \u2014 nothing was uploaded.</p>";
+  $("printhead").innerHTML="<h1>Transcript Diff report"+(t?" \u2014 "+esc(t):"")+"</h1><p>Transcript Diff v1.3.3 (MiaoBuilds No.003) \u00b7 "+fmtDate(new Date())+" \u00b7 Generated locally \u2014 nothing was uploaded.</p>";
 }
 function secName(s){return s==="qa"?"Q&A":(s==="prepared"?"Prepared":"Unsectioned");}
 function boilerHtml(list,bp){
@@ -598,7 +598,7 @@ function downloadText(filename,text,mime){
   setTimeout(function(){ URL.revokeObjectURL(url); },1000);
 }
 function exportMeta(){ return {title:$("title").value.trim(),date:fmtDate(new Date())}; }
-console.log("Transcript Diff v1.3.2 · MiaoBuilds · English edition of KWSZB-6E2A");
+console.log("Transcript Diff v1.3.3 · MiaoBuilds · English edition of KWSZB-6E2A");
 $("go").addEventListener("click",run);
 $("demo").addEventListener("click",function(){ $("ta").value=DEMO_A; $("tb").value=DEMO_B; if(!$("title").value) $("title").value="NorthPeak (fictional demo) Q2 vs Q3 call"; run(); });
 $("clear").addEventListener("click",function(){ $("ta").value=""; $("tb").value=""; $("title").value=""; $("out").innerHTML=""; $("banner").className="banner"; $("sumcard").classList.add("hidden"); setExport(null); });
