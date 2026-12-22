@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<!-- MiaoBuilds · Tool No.003 Transcript Diff v1.1 · English edition of KaiWuSuo zhuzi-duibi v1.1 (origin fingerprint KWSZB-6E2A) · miaobuilds.com -->
+<!-- MiaoBuilds · Tool No.003 Transcript Diff v1.3.2 · English edition of KaiWuSuo zhuzi-duibi v1.1 (origin fingerprint KWSZB-6E2A) · miaobuilds.com -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Transcript Diff · Tool No.003: Two Quarters of Wording, Compared</title>
+<meta name="description" content="Transcript Diff: paste two quarters of earnings-call transcripts, and every change in management's wording is marked sentence by sentence: number lines first, then changed, gone and new sentences. Free, one file, runs locally.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miaobuilds.com/transcript-diff/">
+<meta property="og:title" content="Transcript Diff: Two Quarters of Wording, Compared">
+<meta property="og:description" content="Paste two quarters of earnings calls. What management changed, dropped and added, marked sentence by sentence. Free, one file, runs locally.">
+<meta property="og:image" content="https://miaobuilds.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transcript Diff: Two Quarters of Wording, Compared">
+<meta name="twitter:description" content="Paste two quarters of earnings calls. What management changed, dropped and added, marked sentence by sentence. Free, one file, runs locally.">
+<meta name="twitter:image" content="https://miaobuilds.com/og.png">
 <style>
 :root{--navy:#0f3d3e;--gold:#c9a227;--ink:#1c2333;--mut:#5b6478;--line:#d9dce6;--bg:#f6f6f4;--card:#fff;--red:#c0392b;--redbg:#fdecea;--grn:#1e7d46;--grnbg:#e8f5ee;--gry:#8a8f9c;--grybg:#eef0f4;--del:#c0392b;--ins:#1e7d46}
 *{box-sizing:border-box}
@@ -41,6 +51,7 @@ h2.sec .cnt{color:var(--mut);font-size:13px;font-weight:400}
 .tag.num{background:#fdf3d7;color:#7a5b00;border:1px solid var(--gold)}
 .tag.gone{background:var(--redbg);color:var(--red)}
 .tag.new{background:var(--grnbg);color:var(--grn)}
+.tag.attr{background:#f3e8fd;color:#5b2a86;border:1px solid #c9a7eb}
 del{background:#fbd9d3;text-decoration:none;border-radius:3px;padding:0 1px}
 ins{background:#cdeeda;text-decoration:none;border-radius:3px;padding:0 1px}
 .sent{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:7px;background:#fff;font-size:14px}
@@ -52,16 +63,37 @@ ins{background:#cdeeda;text-decoration:none;border-radius:3px;padding:0 1px}
 footer{max-width:860px;margin:0 auto;padding:0 14px 26px;color:var(--mut);font-size:12.5px;text-align:center}
 nav.bot{max-width:860px;margin:0 auto;padding:0 14px 8px;display:flex;justify-content:space-between;font-size:13.5px}
 nav.bot a{color:var(--navy);text-decoration:none}
+#printhead{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff}
+  .noprint,header,footer,nav.bot,#sumcard,#exportcard{display:none!important}
+  #printhead{display:block;border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:12px}
+  #printhead h1{font-size:20px;margin:0 0 2px;color:var(--navy)}
+  #printhead p{margin:0;font-size:12.5px;color:var(--mut)}
+  main{max-width:none;padding:0}
+  .banner.navy{background:#fff;color:var(--ink);border:1px solid var(--navy)}
+  .pair,.sent,.card{break-inside:avoid}
+  details.card{border:0;padding:0}
+  details.card summary{font-weight:700;color:var(--navy);list-style:none}
+  del,ins{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
+<div class="noprint" style="background:#0f3d3e;color:#cfe0dd;font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;">
+  <a href="/" style="color:#fff;text-decoration:none;font-weight:700;">&larr; MiaoBuilds</a>
+  <a href="https://github.com/MiaoBuilds/transcript-diff" style="color:#c9a227;text-decoration:none;font-weight:700;">View on GitHub</a>
+</div>
+<div class="noprint" style="background:#eef4f3;color:#0f3d3e;font-size:14px;line-height:1.6;padding:10px 16px;">For anyone who follows earnings calls: paste last quarter's call and this quarter's, and see what management changed, dropped and added. Runs locally in your browser; nothing is uploaded.</div>
 <header>
 <div class="no">MIAOBUILDS · No.003</div>
 <h1>Transcript Diff</h1>
 <p>Paste two quarters of earnings-call transcripts. Every change in management's wording, marked sentence by sentence</p>
 </header>
 <main>
-<div class="card">
+<div id="printhead"></div>
+<div class="card noprint">
 <label class="fl">Title (company name, optional)</label>
 <input type="text" id="title" placeholder="e.g. NorthPeak 2026 Q2 vs Q3 call">
 <div style="height:10px"></div>
@@ -79,13 +111,23 @@ nav.bot a{color:var(--navy);text-decoration:none}
 <p class="note">Runs locally. No network, no upload. Deterministic alignment, not AI: the same input always gives the same output. Speaker detection is heuristic; a format it cannot read falls back to paragraph mode and says so. Free full transcripts: Motley Fool and Seeking Alpha carry many calls in full. Copy and paste them in.</p>
 </div>
 <div class="banner" id="banner"></div>
+<div class="card hidden" id="exportcard">
+<div class="row"><strong>Export report</strong>
+<button class="ghost sm" id="expmdcopy">Copy Markdown</button>
+<button class="ghost sm" id="expmddl">Download .md</button>
+<button class="ghost sm" id="expcsvdl">Download CSV</button>
+<button class="ghost sm" id="expprint">Print / PDF</button>
+<span class="note" id="expstatus"></span></div>
+<p class="note" style="margin:8px 0 0">Generated locally in your browser. Nothing is uploaded.</p>
+</div>
 <div id="out"></div>
 <div class="card hidden" id="sumcard">
 <div class="row" style="justify-content:space-between"><strong>Comparison summary</strong><button class="sm" id="copysum">Copy summary</button></div>
 <pre id="sumtext" style="white-space:pre-wrap;font-size:13.5px;margin:8px 0 0"></pre>
 </div>
 </main>
-<footer>MiaoBuilds · Building small tools with AI, in public<br>Transcript Diff v1.1 · English edition · A single local file · No network · No upload</footer>
+<footer>MiaoBuilds · Building small tools with AI, in public<br>Transcript Diff v1.3.2 · A single local file · No network · No upload<br>
+    <a href="https://github.com/MiaoBuilds/transcript-diff/releases/download/v1.3.2/transcript-diff-en.html" style="color:#0f3d3e;">Download this file</a> · <a href="https://github.com/MiaoBuilds/transcript-diff" style="color:#0f3d3e;">View on GitHub</a></footer>
 <script id="kws-core">
 var KWS_ORIGIN="KWSZB-6E2A";
 var STOP=new Set(("the,a,an,and,or,but,of,to,in,on,for,with,as,at,by,from,our,your,their,his,her,its,it,is,are,was,were,be,been,will,would,can,could,should,has,have,had,do,does,did,this,that,these,those,we,you,they,he,she,i,not,no,yes,if,then,than,so,up,down,over,under,about,into,per,also,now,just,more,most,other,any,all,each,about,quarter,quarters").split(","));
@@ -163,11 +205,41 @@ function sentList(turns,incBoiler){
   turns.forEach(function(tn){
     splitSentences(tn.text).forEach(function(s){
       var b=isBoiler(s);
-      if(b&&!incBoiler){ boiler.push({text:s,speaker:tn.speaker}); return; }
+      if(b&&!incBoiler&&!hasNum(s)&&!spelledToks(s).length){ boiler.push({text:s,speaker:tn.speaker,section:tn.section}); return; }
       out.push({text:s,speaker:tn.speaker,section:tn.section,boiler:b,num:hasNum(s),tk:toks(s)});
     });
   });
   return {list:out,boiler:boiler};
+}
+function timeToks(s){ var t=String(s).toLowerCase(),out=[];
+  (t.match(/\b(201\d|202\d|203\d)\b/g)||[]).forEach(function(x){out.push(x);});
+  (t.match(/\bq[1-4]\b/g)||[]).forEach(function(x){out.push(x);});
+  (t.match(/\b(first|second|third|fourth)\s+quarter\b/g)||[]).forEach(function(x){out.push(x.replace(/\s+/g," "));});
+  return out.sort(); }
+var SPELLED_RE=/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s+(hundred|thousand|million|billion|trillion|percent|dollars?)\b/g;
+function spelledToks(s){ return (String(s).toLowerCase().match(SPELLED_RE)||[]).map(function(x){return x.replace(/\s+/g," ");}).sort(); }
+function tokDiff(a,b){ return a.join("|")!==b.join("|"); }
+function numLinePair(a,b){ return a.num||b.num||tokDiff(timeToks(a.text),timeToks(b.text))||tokDiff(spelledToks(a.text),spelledToks(b.text)); }
+function attrChange(a,b){
+  var sa=(a.speaker||"").toLowerCase(),sb=(b.speaker||"").toLowerCase(),parts=[];
+  if(sa&&sb&&sa!==sb) parts.push("Speaker changed");
+  var known=function(x){return x==="prepared"||x==="qa";};
+  if(known(a.section)&&known(b.section)&&a.section!==b.section) parts.push(b.section==="qa"?"Moved to Q&A":"Moved to prepared remarks");
+  return parts.join(" \u00b7 ");
+}
+function pairBoiler(A,B){
+  var cand=[];
+  for(var i=0;i<A.length;i++) for(var j=0;j<B.length;j++){
+    var sm=sim(toks(A[i].text),toks(B[j].text));
+    if(sm>=0.45) cand.push({i:i,j:j,sm:sm});
+  }
+  cand.sort(function(x,y){return y.sm-x.sm;});
+  var uA={},uB={},pairs=[];
+  cand.forEach(function(c){ if(uA[c.i]||uB[c.j])return; uA[c.i]=1;uB[c.j]=1; pairs.push({a:A[c.i],b:B[c.j]}); });
+  var singles=[];
+  A.forEach(function(a,i){ if(!uA[i]) singles.push({side:"gone",s:a}); });
+  B.forEach(function(b,j){ if(!uB[j]) singles.push({side:"added",s:b}); });
+  return {pairs:pairs,singles:singles};
 }
 function align(A,B){
   var cand=[];
@@ -193,9 +265,10 @@ function align(A,B){
   var changed=[],same=0,gone=[],added=[],numChanges=[];
   pairs.forEach(function(c){
     var a=A[c.i],b=B[c.j];
-    if(normText(a.text)===normText(b.text)){ same++; return; }
-    var item={a:a,b:b,sm:c.sm}; changed.push(item);
-    if(a.num||b.num) numChanges.push({kind:"changed",a:a,b:b});
+    var attr=attrChange(a,b);
+    if(normText(a.text)===normText(b.text)&&!attr){ same++; return; }
+    var item={a:a,b:b,sm:c.sm,attr:attr}; changed.push(item);
+    if(numLinePair(a,b)) numChanges.push({kind:"changed",a:a,b:b,attr:attr});
   });
   A.forEach(function(a,i){ if(!usedA[i]){ gone.push(a); if(a.num) numChanges.push({kind:"gone",a:a}); } });
   B.forEach(function(b,j){ if(!usedB[j]){ added.push(b); if(b.num) numChanges.push({kind:"added",b:b}); } });
@@ -206,8 +279,8 @@ function wordDiff(a,b){
   var A,B;
   if(cjk){ A=String(a).match(/[a-zA-Z]+|\d+(?:\.\d+)?%?|[一-龥]|[^\s]/g)||[]; B=String(b).match(/[a-zA-Z]+|\d+(?:\.\d+)?%?|[一-龥]|[^\s]/g)||[]; }
   else { A=String(a).split(/\s+/); B=String(b).split(/\s+/); }
-  var an=A.map(function(x){return x.toLowerCase().replace(/[^a-z0-9.%$]/g,"");});
-  var bn=B.map(function(x){return x.toLowerCase().replace(/[^a-z0-9.%$]/g,"");});
+  var an=A.map(function(x){return x.toLowerCase().replace(/[^a-z0-9.%$\-()\u20ac\u00a3\u00a5]/g,"");});
+  var bn=B.map(function(x){return x.toLowerCase().replace(/[^a-z0-9.%$\-()\u20ac\u00a3\u00a5]/g,"");});
   var n=A.length,m=B.length,dp=[];
   for(var i=0;i<=n;i++){ dp.push(new Array(m+1).fill(0)); }
   for(var i2=n-1;i2>=0;i2--) for(var j=0;j<m;j++){ dp[i2][j]=an[i2]===bn[j]?dp[i2+1][j+1]+1:Math.max(dp[i2+1][j],dp[i2][j+1]); }
@@ -250,11 +323,114 @@ function compare(ta,tb,incBoiler){
   turnsB.forEach(function(tn){ tn.speaker=nz(tn.speaker); });
   var SA=sentList(turnsA,incBoiler),SB=sentList(turnsB,incBoiler);
   var A=SA.list,B=SB.list,boilerAll=SA.boiler.concat(SB.boiler);
-  if(!A.length&&!B.length) return {status:"empty",boiler:boilerAll};
-  if(!B.length) return {status:"single",A:A,turnsA:turnsA,boiler:boilerAll};
+  var boilerPairs=pairBoiler(SA.boiler,SB.boiler);
+  if(!A.length&&!B.length) return {status:"empty",boiler:boilerAll,boilerPairs:boilerPairs};
+  if(!B.length) return {status:"single",A:A,turnsA:turnsA,boiler:boilerAll,boilerPairs:boilerPairs};
   var al=align(A,B);
-  return {status:"done",A:A,B:B,turnsA:turnsA,turnsB:turnsB,changed:al.changed,gone:al.gone,added:al.added,numChanges:al.numChanges,same:al.same,freq:freqDelta(A,B),boiler:boilerAll};
+  return {status:"done",A:A,B:B,turnsA:turnsA,turnsB:turnsB,changed:al.changed,gone:al.gone,added:al.added,numChanges:al.numChanges,same:al.same,freq:freqDelta(A,B),boiler:boilerAll,boilerPairs:boilerPairs};
 }
+function repSecName(s){return s==="qa"?"Q&A":(s==="prepared"?"Prepared":"Unsectioned");}
+function repWho(s){return (s.speaker||"Unattributed")+" \u00b7 "+repSecName(s.section);}
+function repPairWho(it){ var sa=it.a.speaker||"",sb=it.b.speaker||""; if(sa&&sb&&sa!==sb) return sa+" \u2192 "+sb+" \u00b7 "+repSecName(it.a.section); return repWho(it.a); }
+function numValues(s){
+  var m=String(s).match(/\bQ[1-4]\b|-?[$\u20ac\u00a3\u00a5]?\(?\d[\d,]*(?:\.\d+)?%?\)?/g)||[];
+  return m.concat(spelledToks(s));
+}
+function mdLine(s){return String(s==null?"":s).replace(/\s*\n\s*/g," ").trim();}
+function buildMarkdownReport(result,meta){
+  meta=meta||{};
+  var title=mdLine(meta.title||"");
+  var date=mdLine(meta.date||new Date().toISOString().slice(0,10));
+  var L=[];
+  L.push("# Transcript Diff report"+(title?" \u2014 "+title:""));
+  L.push("");
+  L.push("- Tool: Transcript Diff v1.3.2 (MiaoBuilds No.003)");
+  L.push("- Date: "+date);
+  L.push("- Generated locally \u2014 nothing was uploaded.");
+  L.push("");
+  if(!result||result.status!=="done"){ L.push("No comparison results."); return L.join("\n")+"\n"; }
+  L.push("## Counts");
+  L.push("");
+  L.push("| Metric | Count |");
+  L.push("| --- | ---: |");
+  L.push("| Changed | "+result.changed.length+" |");
+  L.push("| Gone | "+result.gone.length+" |");
+  L.push("| Added (new) | "+result.added.length+" |");
+  L.push("| Number lines | "+result.numChanges.length+" |");
+  L.push("| Unchanged (same) | "+result.same+" |");
+  L.push("| Boilerplate stripped | "+(result.boiler?result.boiler.length:0)+" |");
+  L.push("");
+  L.push("## Number lines");
+  L.push("");
+  if(!result.numChanges.length) L.push("_None._");
+  result.numChanges.forEach(function(nc){
+    if(nc.kind==="changed"){
+      L.push("- **Changed** ("+repPairWho(nc)+(nc.attr?"; "+nc.attr:"")+"): "+mdLine(nc.a.text)+" \u2192 "+mdLine(nc.b.text));
+      L.push("  - Values: "+(numValues(nc.a.text).join(", ")||"\u2014")+" \u2192 "+(numValues(nc.b.text).join(", ")||"\u2014"));
+    } else if(nc.kind==="gone"){
+      L.push("- **Gone** ("+repWho(nc.a)+"): "+mdLine(nc.a.text));
+      L.push("  - Values: "+(numValues(nc.a.text).join(", ")||"\u2014"));
+    } else {
+      L.push("- **New** ("+repWho(nc.b)+"): "+mdLine(nc.b.text));
+      L.push("  - Values: "+(numValues(nc.b.text).join(", ")||"\u2014"));
+    }
+  });
+  L.push("");
+  L.push("## Changed sentences");
+  L.push("");
+  if(!result.changed.length) L.push("_None._");
+  result.changed.forEach(function(it,i){
+    L.push("### "+(i+1)+". "+repPairWho(it)+(it.attr?" ["+it.attr+"]":""));
+    L.push("");
+    L.push("- Old: "+mdLine(it.a.text));
+    L.push("- New: "+mdLine(it.b.text));
+    L.push("");
+  });
+  L.push("## Gone");
+  L.push("");
+  if(!result.gone.length) L.push("_None._");
+  result.gone.forEach(function(s){ L.push("- ("+repWho(s)+") "+mdLine(s.text)); });
+  L.push("");
+  L.push("## Added (new)");
+  L.push("");
+  if(!result.added.length) L.push("_None._");
+  result.added.forEach(function(s){ L.push("- ("+repWho(s)+") "+mdLine(s.text)); });
+  if(result.boiler&&result.boiler.length){
+    L.push("");
+    L.push("## Boilerplate stripped");
+    L.push("");
+    result.boiler.forEach(function(s){ L.push("- ("+repWho(s)+") "+mdLine(s.text)); });
+  }
+  return L.join("\n")+"\n";
+}
+function csvEscape(v){
+  var s=String(v==null?"":v);
+  if(/^[=+\-@\t\r]/.test(s)) s="'"+s;
+  if(/[",\n\r]/.test(s)) s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function buildCsvReport(result){
+  var rows=[["type","label","old","new"]];
+  if(result&&result.status==="done"){
+    result.changed.forEach(function(it){
+      rows.push(["changed",repPairWho(it)+(it.attr?" | "+it.attr:""),it.a.text,it.b.text]);
+    });
+    result.numChanges.forEach(function(nc){
+      if(nc.kind==="changed") rows.push(["number-changed",repPairWho(nc)+(nc.attr?" | "+nc.attr:"")+" | values "+(numValues(nc.a.text).join(", ")||"\u2014")+" \u2192 "+(numValues(nc.b.text).join(", ")||"\u2014"),nc.a.text,nc.b.text]);
+      else if(nc.kind==="gone") rows.push(["number-gone",repWho(nc.a)+" | values "+(numValues(nc.a.text).join(", ")||"\u2014"),nc.a.text,""]);
+      else rows.push(["number-added",repWho(nc.b)+" | values "+(numValues(nc.b.text).join(", ")||"\u2014"),"",nc.b.text]);
+    });
+    result.gone.forEach(function(s){ rows.push(["gone",repWho(s),s.text,""]); });
+    result.added.forEach(function(s){ rows.push(["added",repWho(s),"",s.text]); });
+  }
+  return rows.map(function(r){return r.map(csvEscape).join(",");}).join("\n")+"\n";
+}
+function reportFilename(ext,d){
+  d=d||new Date();
+  function p(n){return (n<10?"0":"")+n;}
+  return "transcript-diff-report-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"."+ext;
+}
+
 var DEMO_A=[
 "Operator",
 "Good morning, and welcome to the NorthPeak Semiconductor second-quarter earnings conference call. Please stand by, we are about to begin. I would like to remind everyone that this call is being recorded.",
@@ -306,17 +482,41 @@ var DEMO_B=[
 </script>
 <script>
 var $=function(id){return document.getElementById(id);};
+var lastResult=null;
+function fmtDate(d){ function p(n){return (n<10?"0":"")+n;} return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes()); }
+function setExport(r){
+  lastResult=(r&&r.status==="done")?r:null;
+  $("exportcard").classList.toggle("hidden",!lastResult);
+  $("expstatus").textContent="";
+  var t=$("title").value.trim();
+  $("printhead").innerHTML="<h1>Transcript Diff report"+(t?" \u2014 "+esc(t):"")+"</h1><p>Transcript Diff v1.3.2 (MiaoBuilds No.003) \u00b7 "+fmtDate(new Date())+" \u00b7 Generated locally \u2014 nothing was uploaded.</p>";
+}
 function secName(s){return s==="qa"?"Q&A":(s==="prepared"?"Prepared":"Unsectioned");}
-function boilerHtml(list){
+function boilerHtml(list,bp){
   var h='<details class="card"><summary style="cursor:pointer">Boilerplate stripped ('+list.length+' sentences): click to check</summary>';
-  list.forEach(function(b){ h+='<div class="qrow"><div class="tx"><span class="who">'+esc(b.speaker||"Unattributed")+'</span> '+esc(b.text)+'</div></div>'; });
+  if(bp&&(bp.pairs.length||bp.singles.length)){
+    bp.pairs.forEach(function(pr){
+      if(normText(pr.a.text)===normText(pr.b.text)){
+        h+='<div class="qrow"><div class="tx"><span class="who">'+esc(pr.a.speaker||"Unattributed")+'</span> '+esc(pr.a.text)+'</div></div>';
+      } else {
+        var d=wordDiff(pr.a.text,pr.b.text);
+        h+='<div class="qrow"><div class="tx"><span class="who">'+esc(pr.a.speaker||"Unattributed")+'</span><br>'+d.oldHtml+'<br>'+d.newHtml+'</div></div>';
+      }
+    });
+    bp.singles.forEach(function(sg){
+      var tag=sg.side==="gone"?'<span class="tag gone">Gone</span>':'<span class="tag new">New</span>';
+      h+='<div class="qrow"><div class="tx">'+tag+'<span class="who">'+esc(sg.s.speaker||"Unattributed")+'</span> '+esc(sg.s.text)+'</div></div>';
+    });
+  } else {
+    list.forEach(function(b){ h+='<div class="qrow"><div class="tx"><span class="who">'+esc(b.speaker||"Unattributed")+'</span> '+esc(b.text)+'</div></div>'; });
+  }
   return h+'</details>';
 }
 function whoLine(s){return (s.speaker||"Unattributed")+" · "+secName(s.section);}
 function pairWho(it){ var sa=it.a.speaker||"",sb=it.b.speaker||""; if(sa&&sb&&sa!==sb) return sa+" → "+sb+" · "+secName(it.a.section); return whoLine(it.a); }
 function pairHtml(it,num){
   var d=wordDiff(it.a.text,it.b.text);
-  return '<div class="pair"><div class="who">'+(num?'<span class="tag num">Number line</span>':"")+esc(pairWho(it))+'</div><div class="old">'+d.oldHtml+'</div><div class="new">'+d.newHtml+'</div></div>';
+  return '<div class="pair"><div class="who">'+(num?'<span class="tag num">Number line</span>':"")+(it.attr?'<span class="tag attr">'+esc(it.attr)+'</span>':"")+esc(pairWho(it))+'</div><div class="old">'+d.oldHtml+'</div><div class="new">'+d.newHtml+'</div></div>';
 }
 function sentHtml(s,kind){
   var tag=kind==="gone"?'<span class="tag gone">Gone</span>':'<span class="tag new">New</span>';
@@ -325,7 +525,7 @@ function sentHtml(s,kind){
 }
 function run(){
   var r=compare($("ta").value,$("tb").value,$("incboiler").checked);
-  var bn=$("banner"),out=$("out"); out.innerHTML=""; $("sumcard").classList.add("hidden");
+  var bn=$("banner"),out=$("out"); out.innerHTML=""; $("sumcard").classList.add("hidden"); setExport(null);
   if(r.status==="empty"){ bn.className="banner show grey"; bn.innerHTML='<span class="big">Grey light: nothing to compare.</span> Both boxes are empty, or everything in them was boilerplate and got stripped.'; return; }
   if(r.status==="single"){
     bn.className="banner show navy"; bn.innerHTML='<span class="big">Single mode:</span> '+r.A.length+' sentences (boilerplate stripped). Below is the sentence list with speaker and section tags. Picking the quotes is still a human job.';
@@ -336,7 +536,7 @@ function run(){
       bySpk[sp].forEach(function(s){ h+='<div class="qrow"><div class="tx"><span class="who">['+secName(s.section)+']</span> '+esc(s.text)+'</div><button class="sm ghost" data-q="'+esc(s.text).replace(/"/g,"&quot;")+'">Copy</button></div>'; });
       h+='</div>';
     });
-    if(r.boiler&&r.boiler.length) h+=boilerHtml(r.boiler);
+    if(r.boiler&&r.boiler.length) h+=boilerHtml(r.boiler,r.boilerPairs);
     out.innerHTML=h;
     out.querySelectorAll("button[data-q]").forEach(function(b){ b.addEventListener("click",function(){ copyText(b.getAttribute("data-q")); b.textContent="Copied"; }); });
     return;
@@ -364,7 +564,7 @@ function run(){
     if(r.freq.down.length) h+='<div>Less this quarter: '+r.freq.down.map(function(x){return x.w+" ("+x.a+"→"+x.b+")";}).join(", ")+'</div>';
     h+='</div>';
   }
-  if(r.boiler&&r.boiler.length) h+=boilerHtml(r.boiler);
+  if(r.boiler&&r.boiler.length) h+=boilerHtml(r.boiler,r.boilerPairs);
   out.innerHTML=h;
   var lines=[];
   var t=$("title").value.trim(); if(t) lines.push(t);
@@ -376,15 +576,62 @@ function run(){
   }); }
   $("sumtext").textContent=lines.join("\n");
   $("sumcard").classList.remove("hidden");
+  setExport(r);
+}
+function fallbackCopy(t){
+  var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta); return ok;
 }
 function copyText(t){
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t); }
-  else{ var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){return true;},function(){return fallbackCopy(t);});
+  }
+  return Promise.resolve(fallbackCopy(t));
 }
-console.log("Transcript Diff v1.1 · MiaoBuilds · English edition of KWSZB-6E2A");
+function downloadText(filename,text,mime){
+  var blob=new Blob([text],{type:mime+";charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a"); a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+}
+function exportMeta(){ return {title:$("title").value.trim(),date:fmtDate(new Date())}; }
+console.log("Transcript Diff v1.3.2 · MiaoBuilds · English edition of KWSZB-6E2A");
 $("go").addEventListener("click",run);
 $("demo").addEventListener("click",function(){ $("ta").value=DEMO_A; $("tb").value=DEMO_B; if(!$("title").value) $("title").value="NorthPeak (fictional demo) Q2 vs Q3 call"; run(); });
-$("clear").addEventListener("click",function(){ $("ta").value=""; $("tb").value=""; $("title").value=""; $("out").innerHTML=""; $("banner").className="banner"; $("sumcard").classList.add("hidden"); });
+$("clear").addEventListener("click",function(){ $("ta").value=""; $("tb").value=""; $("title").value=""; $("out").innerHTML=""; $("banner").className="banner"; $("sumcard").classList.add("hidden"); setExport(null); });
+$("expmdcopy").addEventListener("click",function(){
+  if(!lastResult) return;
+  copyText(buildMarkdownReport(lastResult,exportMeta())).then(function(ok){
+    $("expstatus").textContent=ok?"Markdown copied.":"Copy failed \u2014 use Download .md instead.";
+  });
+});
+$("expmddl").addEventListener("click",function(){
+  if(!lastResult) return;
+  downloadText(reportFilename("md"),buildMarkdownReport(lastResult,exportMeta()),"text/markdown");
+  $("expstatus").textContent="Markdown downloaded.";
+});
+$("expcsvdl").addEventListener("click",function(){
+  if(!lastResult) return;
+  downloadText(reportFilename("csv"),"\ufeff"+buildCsvReport(lastResult),"text/csv"); /* BOM: Excel UTF-8 */
+  $("expstatus").textContent="CSV downloaded.";
+});
+$("expprint").addEventListener("click",function(){ if(lastResult) window.print(); });
+window.addEventListener("beforeprint",function(){
+  if(lastResult) setExport(lastResult);
+  document.querySelectorAll("#out details").forEach(function(d){
+    if(d.dataset.wasOpen===undefined) d.dataset.wasOpen=d.open?"1":"";
+    d.open=true;
+  });
+});
+window.addEventListener("afterprint",function(){
+  document.querySelectorAll("#out details").forEach(function(d){
+    d.open=!!d.dataset.wasOpen;
+    delete d.dataset.wasOpen;
+  });
+});
 $("copysum").addEventListener("click",function(){ copyText($("sumtext").textContent); $("copysum").textContent="Copied"; setTimeout(function(){$("copysum").textContent="Copy summary";},1200); });
 </script>
 </body>
